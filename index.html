@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PUP ALGO | Algorithm Visualizer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- SIGN IN -->
+  <section id="loginScreen" class="screen login-screen">
+    <div class="login-card">
+      <div class="brand-mark">P</div>
+      <p class="eyebrow">LEARN · VISUALIZE · UNDERSTAND</p>
+      <h1>PUP ALGO</h1>
+      <p class="muted">Algorithm Visualizer</p>
+      <form id="loginForm">
+        <label for="loginName">Username</label>
+        <input id="loginName" type="text" placeholder="Enter your name" required autocomplete="username">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter any demo password" required autocomplete="current-password">
+        <button class="btn primary full" type="submit">SIGN IN</button>
+      </form>
+      <p class="login-note">School project demo · Any username and password will work.</p>
+    </div>
+  </section>
+
+  <!-- SIMPLE START SCREEN: shown after sign-in -->
+  <section id="welcomeScreen" class="screen welcome-screen hidden" aria-label="Start PUP ALGO">
+    <div class="welcome-card">
+      <div class="brand-mark">P</div>
+      <p class="eyebrow">SIGN IN SUCCESSFUL</p>
+      <h1>WELCOME TO PUP ALGO</h1>
+      <p class="muted">Click the button below to open the algorithm visualizer.</p>
+      <button id="startButton" class="btn start-btn" type="button">START</button>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <div id="appScreen" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="small-mark">P</div><div><strong>PUP ALGO</strong><small>Algorithm Visualizer</small></div></div>
+      <p class="side-label">SORTING ALGORITHMS</p>
+      <nav id="sortNav">
+        <button class="nav-item active" data-algorithm="bubble">Bubble Sort</button>
+        <button class="nav-item" data-algorithm="selection">Selection Sort</button>
+        <button class="nav-item" data-algorithm="insertion">Insertion Sort</button>
+        <button class="nav-item" data-algorithm="quick">Quick Sort</button>
+        <button class="nav-item" data-algorithm="counting">Counting Sort</button>
+        <button class="nav-item" data-algorithm="radix">Radix Sort</button>
+        <button class="nav-item" data-algorithm="merge">Merge Sort</button>
+      </nav>
+      <p class="side-label">SEARCHING ALGORITHMS</p>
+      <nav id="searchNav">
+        <button class="nav-item" data-algorithm="linear">Linear Search</button>
+        <button class="nav-item" data-algorithm="binary">Binary Search</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Ready to visualize</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">LEARN · VISUALIZE · UNDERSTAND</p><h1>PUP ALGO</h1><p class="muted">Explore how data structures and algorithms work step by step.</p></div>
+        <div class="account-area"><span id="signedInAs"></span><button id="signOutButton" class="btn dark">Sign Out</button></div>
+      </header>
+
+      <section class="panel controls-panel">
+        <div class="panel-heading"><div><h2 id="algorithmTitle">Bubble Sort</h2><p id="algorithmDescription" class="muted">Compare adjacent elements and swap them if they are in the wrong order.</p></div></div>
+        <div class="input-row">
+          <label for="numberInput">Enter Numbers:</label>
+          <input id="numberInput" type="text" value="45, 12, 78, 23, 9, 56, 34" aria-label="Numbers separated by commas">
+          <button id="applyButton" class="btn dark">Apply</button>
+          <button id="randomButton" class="btn light">Generate Random</button>
+        </div>
+      </section>
+
+      <section class="panel visualization-panel">
+        <div class="visual-heading"><div><h2>Visualization Area</h2><div class="legend"><span><i class="key unsorted"></i>Unsorted</span><span><i class="key comparing"></i>Comparing</span><span><i class="key sorted"></i>Sorted / Found</span></div></div><span class="live-pill">LIVE SIMULATION</span></div>
+        <div id="bars" class="bars" aria-label="Algorithm visualization"></div>
+        <div id="message" class="message" aria-live="polite">Choose an algorithm and press Start.</div>
+        <div class="player-controls">
+          <button id="playButton" class="btn dark">▶ Start</button>
+          <button id="pauseButton" class="btn light">Ⅱ Pause</button>
+          <button id="stepButton" class="btn light">Step →</button>
+          <button id="resetButton" class="btn light">↺ Reset</button>
+          <label class="speed-control">Speed <input id="speedInput" type="range" min="1" max="10" value="5"></label>
+        </div>
+      </section>
+
+      <section class="info-grid">
+        <article class="panel info-panel"><h3>Algorithm Information</h3><p id="infoText" class="muted">Bubble Sort repeatedly compares neighboring values and swaps them when needed.</p><div class="complexity"><span>Time Complexity</span><strong id="timeComplexity">O(n²)</strong></div></article>
+        <article class="panel info-panel"><h3>Simulation Stats</h3><div class="stat-row"><span>Comparisons</span><strong id="comparisons">0</strong></div><div class="stat-row"><span>Swaps / Moves</span><strong id="swaps">0</strong></div><div class="stat-row"><span>Current Step</span><strong id="stepCount">0</strong></div></article>
+      </section>
+
+      <section class="panel members-panel">
+        <div class="members-header"><div><p class="eyebrow">THE PEOPLE BEHIND THE PROJECT</p><h2>Project Members</h2></div></div>
+        <div class="member-list">
+          <div class="member">Briones Joanna Mae</div>
+          <div class="member">Mendoza Laurence</div>
+          <div class="member">Palagros Eunice</div>
+          <div class="member">Pelicano John Mark</div>
+          <div class="member">Privado Earl Matthew</div>
+        </div>
+        <div class="owner-area">
+          <div class="owner-photo-wrap"><img id="ownerPreview" alt="Owner profile preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='100%25' height='100%25' fill='%23eeeeee'/%3E%3Ctext x='50%25' y='54%25' font-size='54' text-anchor='middle' fill='%23111111' font-family='Arial'%3E%2B%3C/text%3E%3C/svg%3E"></div>
+          <div class="owner-details"><h3>Project Owner</h3><input id="ownerName" type="text" placeholder="Enter owner name"><label class="upload-label" for="ownerImage">Upload Owner Image</label><input id="ownerImage" type="file" accept="image/*" class="file-input"><small class="muted">Choose a photo from your computer. It will preview in this browser.</small></div>
+        </div>
+      </section>
+      <footer>© 2026 PUP ALGO · DSA Algorithm Visualizer</footer>
+    </main>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
